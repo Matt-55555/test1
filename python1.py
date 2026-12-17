@@ -1,16 +1,16 @@
-lst1=[1,2,3]
-lst2=lst1.copy()
+trades = [
+    ("EURUSD", 100),
+    ("GBPUSD", 200),
+    ("EURUSD", -50),
+    ("USDJPY", 300),
+    ("GBPUSD", 150),
+]
 
-print(lst1 is lst2)
-print(lst1[1] is lst2[1])
-lst3=list(lst1)
-print(lst3 is lst1)
+def aggregate_positions(trades):
+   if trades:
+      dict1={}
+      for x in trades:
+        dict1[x[0]]=dict1.get(x[0],0)+int(x[1])
+   return dict1
 
-print("---------")
-from copy import deepcopy, copy
-lst4=copy(lst1)
-lst5=deepcopy(lst1)
-print(lst4 is lst1)
-print(lst5 is lst1)
-print(lst4[0] is lst1[0])
-print(lst5[0] is lst1[0])
+print(aggregate_positions(trades))
