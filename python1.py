@@ -1,12 +1,31 @@
-decimals = ["1.25", "ABC", "3.75", "XYZ", "0.0"]
+def function2(dividend, divisor):
+  try:
+    if divisor==2:
+      raise ValueError ("We don't like divisor 2")
 
-lst1=[]
-lst2=[]
 
-for x in decimals:
-   try:
-      lst1.append(float(x.strip()))
-   except:
-      lst2.append(x)
+    print(dividend/divisor)
+    print("WELL DONE")
+    return dividend/divisor
+  except ZeroDivisionError as e:
+    print(f"Exception: {type(e).__name__}.")
+    print(f"Message: {str(e)}.")
+  else:
+    print("well done genius")
+  finally:
+    print("goodbye")
 
-print(lst1,)
+def function1(dividend, divisor):
+  return function2(dividend, divisor)
+
+
+def main(dividend, divisor):
+  # try:
+  #   return function1(dividend, divisor)
+  # except ValueError as e:
+  #   print(f"Exception: {type(e).__name__}.")
+  #   print(f"Message: {str(e)}.")
+
+  return function1(dividend, divisor)
+
+main(10,2)
